@@ -7,6 +7,9 @@ tracker:
         allowed_targets:
             projects:
                 - FRFLY
+        poll:
+            enabled: true
+            query: labels = "repo:jasonawant/new-uie-fullsend-onboarding-test" AND statusCategory != Done ORDER BY updated DESC
 runtime: pi
 roles:
     - triage
