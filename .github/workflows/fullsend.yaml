@@ -5,8 +5,8 @@
 # Routes events to agent workflows via reusable-dispatch.yml.
 # All agent execution happens in this repository's context.
 #
-# Security: pull request events use pull_request, not pull_request_target
-# (GitHub blocks pull_request_target by default in public repositories;
+# Security: pull request events use pull_request, not pull_request
+# (GitHub blocks pull_request by default in public repositories;
 # ADR 0164). On pull_request this workflow runs from the PR's own
 # copy and forwards the repository secrets, so the dispatch job runs only for
 # same-repo PRs, whose authors already have write access. Fork PRs are skipped
