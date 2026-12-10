@@ -23,7 +23,7 @@ jobs:
       matrix: ${{ steps.build-matrix.outputs.matrix }}
       tickets: ${{ steps.build-matrix.outputs.tickets }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install fullsend
         env:
@@ -149,7 +149,7 @@ jobs:
       issues: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Apply durable PR attribution
         env:

@@ -83,7 +83,7 @@ def hydrate_jira_team_from_api(issue_key, env, team_field=None):
         return None
     base_url = env.get("JIRA_BASE_URL") or env.get("FULLSEND_JIRA_URL") or "https://redhat.atlassian.net"
     user_email = env.get("JIRA_USER_EMAIL") or env.get("FULLSEND_JIRA_EMAIL")
-    token = env.get("JIRA_TOKEN") or env.get("FULLSEND_JIRA_API_TOKEN") or env.get("FULLSEND_JIRA_TOKEN")
+    token = env.get("JIRA_TOKEN") or env.get("FULLSEND_JIRA_TOKEN") or env.get("FULLSEND_JIRA_API_TOKEN")
     if not (base_url and user_email and token):
         return None
     endpoint = f"{base_url.rstrip('/')}/rest/api/3/issue/{issue_key}?fields={urllib.parse.quote(str(team_field))}"
@@ -187,7 +187,11 @@ def resolve_jira_runtime_team(event=None, env=None, context=None, team_field=Non
     if team is not None:
         return team
 
-    # 5. FULLSEND_TEAM / the setup fallback
+    # 5. DELIVERY_TEAM / FULLSEND_TEAM / the setup fallback
+    team = extract_team_value(env.get("DELIVERY_TEAM"))
+    if team is not None:
+        return team
+
     team = extract_team_value(env.get("FULLSEND_TEAM"))
     if team is not None:
         return team
