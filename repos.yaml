@@ -28,6 +28,16 @@ github:
         trigger: event.transition.kind == "comment_added" && has(event.entity.linked_change_proposal) && has(event.transition.comment.command) && event.transition.comment.command == "/fs-review" && event.actor.kind == "human"
         subagents:
           default: google-vertex/gemini-3.8-flash
+          challenger: google-vertex/gemini-3.8-flash
+          correctness: google-vertex/gemini-3.8-flash
+          cross-repo-contracts: google-vertex/gemini-3.8-flash
+          docs-currency: google-vertex/gemini-3.8-flash
+          intent-coherence: google-vertex/gemini-3.8-flash
+          risk-assessment: google-vertex/gemini-3.8-flash
+          security: google-vertex/gemini-3.8-flash
+          security-triage: google-vertex/gemini-3.8-flash
+          style-conventions: google-vertex/gemini-3.8-flash
+          user-experience: google-vertex/gemini-3.8-flash
       - name: fix
         model: google-vertex/gemini-3.8-flash
       - name: retro
